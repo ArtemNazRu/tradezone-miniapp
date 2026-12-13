@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1410">
+  <meta name="description" content="Школа трейдинга Trade Zone Артёма Назарова. Курсы, клуб и бесплатные материалы — мини-приложение Telegram.">
+  <title>Trade Zone — школа трейдинга</title>
+  <script>
+    (function () {
+      var path = location.pathname || "/";
+      if (path === "/mini" || path.indexOf("/mini/") === 0) {
+        var base = document.createElement("base");
+        base.href = "/mini/";
+        document.head.appendChild(base);
+      }
+      var params = new URLSearchParams(location.search);
+      var queryTheme = params.get("theme");
+      var tg = window.Telegram && window.Telegram.WebApp;
+      var inTelegram = !!(tg && ((tg.initData && tg.initData.length) || (tg.platform && tg.platform !== "unknown")));
+      var theme = "dark";
+      if (inTelegram && tg.colorScheme === "light") theme = "light";
+      if (!inTelegram && (queryTheme === "light" || queryTheme === "dark")) theme = queryTheme;
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f3f6ef" : "#0c1410");
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="shell"></div>
+  <script src="data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
